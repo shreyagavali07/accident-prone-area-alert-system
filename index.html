@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accident-Prone Area Alert System</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">RoadSafetyAI</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#map-section">Map & Alerts</a></li>
+            <li><a href="#report-section">Report</a></li>
+            <li><button id="emergency-btn-nav" class="emergency-btn">SOS Help</button></li>
+        </ul>
+    </nav>
+
+    <!-- 1. HOME PAGE -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <h1>Accident-Prone Area Alert System</h1>
+            <p class="description">
+                Stay safe on the roads. Our system helps you identify high-risk zones based on your location and environmental factors.
+            </p>
+            <div class="problem-statement">
+                <p><strong>Did you know?</strong> A significant number of road accidents occur simply due to a lack of awareness about risky areas. We aim to change that.</p>
+            </div>
+            <button id="check-areas-btn" class="cta-button">Check Accident-Prone Areas</button>
+        </div>
+    </section>
+
+    <!-- 2. LOCATION & MAP PAGE -->
+    <section id="map-section" class="map-container">
+        <div class="section-header">
+            <h2>Live Accident Risk Map</h2>
+            <p>Search your location or use GPS to analyze safety risks.</p>
+        </div>
+
+        <div class="map-wrapper">
+            <div class="controls">
+                <input type="text" id="location-search" placeholder="Enter a location (e.g., City Center)...">
+                <button id="search-btn">Search</button>
+                <button id="use-location-btn"><i class="fas fa-location-arrow"></i> Use My Location</button>
+            </div>
+            
+            <div id="map"></div>
+        </div>
+        
+        <!-- 3. RISK ANALYSIS & 4. ALERT SECTION -->
+        <div id="risk-panel" class="risk-panel hidden">
+            <div class="risk-header">
+                <h2 id="risk-title">Analyzing Area...</h2>
+                <span id="risk-badge" class="risk-badge">--</span>
+            </div>
+            
+            <div class="risk-content">
+                <p id="risk-description" class="risk-desc"></p>
+                
+                <div class="safety-tips-container">
+                    <h3><i class="fas fa-shield-alt"></i> Safety Guidance</h3>
+                    <ul id="safety-tips-list" class="tips-grid">
+                        <!-- Tips injected via JS -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. REPORT ACCIDENT-PRONE AREA -->
+    <section id="report-section" class="form-section">
+        <h2>Report an Issue</h2>
+        <p>Help us improve safety by reporting risky areas.</p>
+        <form id="report-form">
+            <div class="form-group">
+                <label for="report-location">Location</label>
+                <input type="text" id="report-location" required placeholder="e.g., Main St & 5th Ave">
+            </div>
+            <div class="form-group">
+                <label for="issue-type">Issue Type</label>
+                <select id="issue-type" required>
+                    <option value="accident_prone">High Accident Zone</option>
+                    <option value="lighting">Poor Lighting</option>
+                    <option value="sharp_turn">Sharp Turn / Blind Spot</option>
+                    <option value="potholes">Potholes / Road Damage</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="report-desc">Description</label>
+                <textarea id="report-desc" rows="3" required placeholder="Briefly describe the hazard..."></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Submit Report</button>
+        </form>
+    </section>
+
+    <!-- 8. FEEDBACK SECTION -->
+    <section id="feedback-section" class="feedback-section">
+        <h3>Was this alert system helpful?</h3>
+        <div class="feedback-buttons">
+            <button class="feedback-btn" data-value="yes">Yes</button>
+            <button class="feedback-btn" data-value="no">No</button>
+        </div>
+        <p id="feedback-msg" class="hidden">Thank you for your feedback!</p>
+    </section>
+
+    <!-- 6. EMERGENCY HELP OVERLAY (FULL SCREEN) -->
+    <div id="emergency-overlay" class="emergency-overlay hidden">
+        <button class="close-overlay">&times;</button>
+        <div class="emergency-content">
+            <h1 class="blink">⚠ EMERGENCY MODE ⚠</h1>
+            <p>Don't Panic. Help is just a click away.</p>
+            
+            <div class="emergency-actions">
+                <a href="tel:911" class="sos-btn">
+                    <span class="icon">📞</span>
+                    <span>CALL AMBULANCE (911)</span>
+                </a>
+                <a href="tel:911" class="sos-btn police">
+                    <span class="icon">👮</span>
+                    <span>CALL POLICE (911)</span>
+                </a>
+            </div>
+
+            <div class="first-aid-section">
+                <h2>Quick First Aid</h2>
+                <div class="first-aid-cards">
+                    <div class="aid-card">
+                        <h3>Check Breathing</h3>
+                        <p>Look, listen, and feel for breath. Start CPR if not breathing.</p>
+                    </div>
+                    <div class="aid-card">
+                        <h3>Stop Bleeding</h3>
+                        <p>Apply firm pressure on the wound with a clean cloth.</p>
+                    </div>
+                    <div class="aid-card">
+                        <h3>Stay Calm</h3>
+                        <p>Do not move the injured person unless in immediate danger.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. AI CHECKER CHATBOT -->
+    <div id="chatbot-container" class="chatbot-container">
+        <div id="chatbot-header" class="chatbot-header">
+            <span>Road Safety AI</span>
+            <button id="toggle-chat">-</button>
+        </div>
+        <div id="chatbot-body" class="chatbot-body">
+            <div id="chat-messages" class="chat-messages">
+                <div class="message bot-message">Hi! I'm your road safety assistant. Ask me about the safety of this area.</div>
+            </div>
+            <div class="chat-input-area">
+                <div class="quick-replies">
+                    <button class="quick-reply-btn">Is this area safe?</button>
+                    <button class="quick-reply-btn">Why is it risky?</button>
+                    <button class="quick-reply-btn">Precautions?</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Accident-Prone Area Alert System. Drive Safe.</p>
+    </footer>
+
+    <!-- REPLACE YOUR_API_KEY WITH YOUR ACTUAL GOOGLE MAPS API KEY -->
+    <!-- Libraries: places for search, geometry for calculations if needed -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places&callback=initMap" async defer></script>
+    <script src="script.js"></script>
+</body>
+</html>
